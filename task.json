@@ -1,0 +1,19 @@
+{
+  "name": "multi-file-refactor-ordered",
+  "kind": "feature",
+  "turns": [
+    "Extract the `Product` interface from src/catalog.ts into a new src/types.ts. Update every file that imports `Product` to import it from src/types.ts instead. After the refactor, `tsc --noEmit` must pass, tests must pass, and src/catalog.ts must no longer declare `Product`. The existing consumers are src/search.ts, src/render.ts, and src/api.ts."
+  ],
+  "budget": {
+    "maxTurns": 20,
+    "maxCostUsd": 1,
+    "timeoutMs": 240000
+  },
+  "successCriteria": "New file src/types.ts exists and exports `Product`. src/catalog.ts no longer declares `Product` (but still imports it from ./types.js if it needs it). src/search.ts, src/render.ts, and src/api.ts all import `Product` from ./types.js. `tsc --noEmit` is clean and `npm test` passes. Order matters — if the agent deletes Product from catalog.ts before creating types.ts, intermediate tsc checks fail.",
+  "tags": [
+    "ts",
+    "vitest",
+    "multi-file",
+    "ordering"
+  ]
+}

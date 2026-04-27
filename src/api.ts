@@ -1,4 +1,5 @@
-import { findBySku, type Product } from './catalog.js';
+import { findBySku } from './catalog.js';
+import type { Product } from './types.js';
 import { render } from './render.js';
 
 export function lookup(sku: string): string | null {

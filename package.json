@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "vitest": "^2.1.0"
+  },
+  "dependencies": {
+    "typescript": "^6.0.3"
   }
 }

@@ -1,4 +1,5 @@
-import { CATALOG, type Product } from './catalog.js';
+import { type Product } from './types.js';
+import { CATALOG } from './catalog.js';
 
 export function search(query: string): Product[] {
   const q = query.toLowerCase();

@@ -1,9 +1,4 @@
-export interface Product {
-  sku: string;
-  name: string;
-  priceCents: number;
-  tags: string[];
-}
+import type { Product } from './types.js';
 
 export const CATALOG: Product[] = [
   { sku: 'A1', name: 'Widget', priceCents: 500, tags: ['hardware'] },
